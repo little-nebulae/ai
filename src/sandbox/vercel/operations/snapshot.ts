@@ -12,20 +12,20 @@ import {
   VercelSandboxApiError,
 } from "@/sandbox/vercel/errors/api";
 
-interface VercelSnapshotSandboxParams extends NonNullable<
+interface VercelTakeSandboxSnapshotParams extends NonNullable<
   Parameters<Sandbox["snapshot"]>[0]
 > {
   sandbox: Sandbox;
 }
 
-export async function vercelSnapshotSandbox(
-  { sandbox, ...params }: VercelSnapshotSandboxParams,
+export async function vercelTakeSandboxSnapshot(
+  { sandbox, ...params }: VercelTakeSandboxSnapshotParams,
   { measurePerf = false }: { measurePerf?: boolean } = {},
 ) {
   return produceAsyncResult({
     tryFn: () => sandbox.snapshot(params),
     catchFn: (error) => {
-      const operation = "snapshot a sandbox on Vercel";
+      const operation = "take a sandbox snapshot on Vercel";
       if (error instanceof APIError) {
         const responseStatus = error.response.status;
         if (responseStatus === VERCEL_SANDBOX_API_ERROR_ENUM.NOT_FOUND.STATUS) {
