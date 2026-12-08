@@ -13,4 +13,12 @@ export const executeCommandTool = tool({
       .moreThan(0)
       .atMost(EXECUTE_COMMAND_MAX_TIMEOUT_MS),
   }),
+  outputSchema: type({
+    commandId: "string.nonblank",
+    exitCode: "number",
+    stdout: { isTruncated: "boolean", content: "string" },
+    stderr: { isTruncated: "boolean", content: "string" },
+    cwd: "string.nonblank",
+    durationMs: "number.integer >= 0",
+  }),
 });
