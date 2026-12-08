@@ -10,9 +10,10 @@ export const EXECUTE_COMMAND_DEFAULT_TIMEOUT_MS = 30_000;
 export const ExecuteCommandInputSchema = type({
   command: "string.nonblank",
   cwd: type("string.nonblank").default(SANDBOX_DEFAULT_WORKING_DIRECTORY_PATH),
-  "timeoutMs?": type("number.integer")
+  timeoutMs: type("number.integer")
     .moreThan(0)
-    .atMost(EXECUTE_COMMAND_MAX_TIMEOUT_MS),
+    .atMost(EXECUTE_COMMAND_MAX_TIMEOUT_MS)
+    .default(EXECUTE_COMMAND_DEFAULT_TIMEOUT_MS),
 });
 export type ExecuteCommandInput = typeof ExecuteCommandInputSchema.infer;
 
