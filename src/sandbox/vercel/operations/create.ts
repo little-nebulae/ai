@@ -3,7 +3,12 @@ import {
   produceAsyncResult,
   UnexpectedError,
 } from "@little-nebulae/core";
-import { Sandbox } from "@vercel/sandbox";
+import { APIError, Sandbox } from "@vercel/sandbox";
+
+import {
+  VERCEL_SANDBOX_API_ERROR_ENUM,
+  VercelSandboxApiError,
+} from "@/sandbox/vercel/errors/api";
 
 export async function vercelCreateSandbox(
   params?: Parameters<typeof Sandbox.create>[0],
@@ -11,13 +16,29 @@ export async function vercelCreateSandbox(
 ) {
   return produceAsyncResult({
     tryFn: () => Sandbox.create(params),
-    catchFn: (error) =>
-      new UnexpectedError({
-        message: composeErrorMessage({
-          operation: "create a sandbox on Vercel",
-        }),
+    catchFn: (error) => {
+      const operation = "get a sandbox on Vercel";
+      if (error instanceof APIError) {
+        const responseStatus = error.response.status;
+        if (
+          responseStatus ===
+          VERCEL_SANDBOX_API_ERROR_ENUM.INTERNAL_SERVER_ERROR.STATUS
+        ) {
+          return new VercelSandboxApiError({
+            shortCode: "INTERNAL_SERVER_ERROR",
+            cause: error,
+          });
+        }
+        return new VercelSandboxApiError({
+          shortCode: "UNEXPECTED",
+          cause: error,
+        });
+      }
+      return new UnexpectedError({
+        message: composeErrorMessage({ operation }),
         cause: error,
-      }),
+      });
+    },
     details: {
       source: "src/sandbox/vercel/operations/create.ts",
       input: params,
