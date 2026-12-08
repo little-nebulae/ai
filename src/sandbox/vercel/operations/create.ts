@@ -5,7 +5,7 @@ import {
 } from "@little-nebulae/core";
 import { Sandbox } from "@vercel/sandbox";
 
-export async function createVercelSandbox(
+export async function vercelCreateSandbox(
   params?: Parameters<typeof Sandbox.create>[0],
   { measurePerf = false }: { measurePerf?: boolean } = {},
 ) {
