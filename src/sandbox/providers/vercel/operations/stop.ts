@@ -10,22 +10,22 @@ import { APIError } from "@vercel/sandbox";
 import {
   VERCEL_SANDBOX_API_ERROR_ENUM,
   VercelSandboxApiError,
-} from "@/sandbox/vercel/errors/api";
+} from "@/sandbox/providers/vercel/errors/api";
 
-interface VercelDeleteSandboxParams extends NonNullable<
-  Parameters<Sandbox["delete"]>[0]
+interface VercelStopSandboxParams extends NonNullable<
+  Parameters<Sandbox["stop"]>[0]
 > {
   sandbox: Sandbox;
 }
 
-export async function vercelDeleteSandbox(
-  { sandbox, ...params }: VercelDeleteSandboxParams,
+export async function vercelStopSandbox(
+  { sandbox, ...params }: VercelStopSandboxParams,
   { measurePerf = false }: { measurePerf?: boolean } = {},
 ) {
   return produceAsyncResult({
-    tryFn: () => sandbox.delete(params),
+    tryFn: () => sandbox.stop(params),
     catchFn: (error) => {
-      const operation = "delete a sandbox on Vercel";
+      const operation = "stop a sandbox on Vercel";
       if (error instanceof APIError) {
         const responseStatus = error.response.status;
         if (responseStatus === VERCEL_SANDBOX_API_ERROR_ENUM.NOT_FOUND.STATUS) {
@@ -54,7 +54,7 @@ export async function vercelDeleteSandbox(
       });
     },
     details: {
-      source: "src/sandbox/vercel/operations/delete.ts",
+      source: "src/sandbox/vercel/operations/stop.ts",
       input: params,
     },
     measurePerf,

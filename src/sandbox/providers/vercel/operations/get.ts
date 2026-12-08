@@ -1,31 +1,23 @@
-import type { Sandbox } from "@vercel/sandbox";
-
 import {
   composeErrorMessage,
   produceAsyncResult,
   UnexpectedError,
 } from "@little-nebulae/core";
-import { APIError } from "@vercel/sandbox";
-
-import type { VercelSandboxRunNonDetachedCommandParams } from "@/sandbox/vercel/types";
+import { APIError, Sandbox } from "@vercel/sandbox";
 
 import {
   VERCEL_SANDBOX_API_ERROR_ENUM,
   VercelSandboxApiError,
-} from "@/sandbox/vercel/errors/api";
+} from "@/sandbox/providers/vercel/errors/api";
 
-interface VercelExecuteCommandInSandboxParams extends VercelSandboxRunNonDetachedCommandParams {
-  sandbox: Sandbox;
-}
-
-export async function vercelExecuteCommandInSandbox(
-  { sandbox, ...params }: VercelExecuteCommandInSandboxParams,
+export async function vercelGetSandbox(
+  params: Parameters<typeof Sandbox.get>[0],
   { measurePerf = false }: { measurePerf?: boolean } = {},
 ) {
   return produceAsyncResult({
-    tryFn: () => sandbox.runCommand(params),
+    tryFn: () => Sandbox.get(params),
     catchFn: (error) => {
-      const operation = "execute command in Vercel sandbox";
+      const operation = "get a sandbox on Vercel";
       if (error instanceof APIError) {
         const responseStatus = error.response.status;
         if (responseStatus === VERCEL_SANDBOX_API_ERROR_ENUM.NOT_FOUND.STATUS) {
@@ -54,7 +46,7 @@ export async function vercelExecuteCommandInSandbox(
       });
     },
     details: {
-      source: "src/sandbox/vercel/operations/execute.ts",
+      source: "src/sandbox/vercel/operations/get.ts",
       input: params,
     },
     measurePerf,

@@ -1,23 +1,31 @@
+import type { Sandbox } from "@vercel/sandbox";
+
 import {
   composeErrorMessage,
   produceAsyncResult,
   UnexpectedError,
 } from "@little-nebulae/core";
-import { APIError, Sandbox } from "@vercel/sandbox";
+import { APIError } from "@vercel/sandbox";
 
 import {
   VERCEL_SANDBOX_API_ERROR_ENUM,
   VercelSandboxApiError,
-} from "@/sandbox/vercel/errors/api";
+} from "@/sandbox/providers/vercel/errors/api";
 
-export async function vercelGetSandbox(
-  params: Parameters<typeof Sandbox.get>[0],
+interface VercelTakeSandboxSnapshotParams extends NonNullable<
+  Parameters<Sandbox["snapshot"]>[0]
+> {
+  sandbox: Sandbox;
+}
+
+export async function vercelTakeSandboxSnapshot(
+  { sandbox, ...params }: VercelTakeSandboxSnapshotParams,
   { measurePerf = false }: { measurePerf?: boolean } = {},
 ) {
   return produceAsyncResult({
-    tryFn: () => Sandbox.get(params),
+    tryFn: () => sandbox.snapshot(params),
     catchFn: (error) => {
-      const operation = "get a sandbox on Vercel";
+      const operation = "take a sandbox snapshot on Vercel";
       if (error instanceof APIError) {
         const responseStatus = error.response.status;
         if (responseStatus === VERCEL_SANDBOX_API_ERROR_ENUM.NOT_FOUND.STATUS) {
@@ -46,7 +54,7 @@ export async function vercelGetSandbox(
       });
     },
     details: {
-      source: "src/sandbox/vercel/operations/get.ts",
+      source: "src/sandbox/vercel/operations/snapshot.ts",
       input: params,
     },
     measurePerf,

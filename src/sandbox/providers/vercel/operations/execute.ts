@@ -7,25 +7,25 @@ import {
 } from "@little-nebulae/core";
 import { APIError } from "@vercel/sandbox";
 
+import type { VercelSandboxRunNonDetachedCommandParams } from "@/sandbox/providers/vercel/types";
+
 import {
   VERCEL_SANDBOX_API_ERROR_ENUM,
   VercelSandboxApiError,
-} from "@/sandbox/vercel/errors/api";
+} from "@/sandbox/providers/vercel/errors/api";
 
-interface VercelStopSandboxParams extends NonNullable<
-  Parameters<Sandbox["stop"]>[0]
-> {
+interface VercelExecuteCommandInSandboxParams extends VercelSandboxRunNonDetachedCommandParams {
   sandbox: Sandbox;
 }
 
-export async function vercelStopSandbox(
-  { sandbox, ...params }: VercelStopSandboxParams,
+export async function vercelExecuteCommandInSandbox(
+  { sandbox, ...params }: VercelExecuteCommandInSandboxParams,
   { measurePerf = false }: { measurePerf?: boolean } = {},
 ) {
   return produceAsyncResult({
-    tryFn: () => sandbox.stop(params),
+    tryFn: () => sandbox.runCommand(params),
     catchFn: (error) => {
-      const operation = "stop a sandbox on Vercel";
+      const operation = "execute command in Vercel sandbox";
       if (error instanceof APIError) {
         const responseStatus = error.response.status;
         if (responseStatus === VERCEL_SANDBOX_API_ERROR_ENUM.NOT_FOUND.STATUS) {
@@ -54,7 +54,7 @@ export async function vercelStopSandbox(
       });
     },
     details: {
-      source: "src/sandbox/vercel/operations/stop.ts",
+      source: "src/sandbox/vercel/operations/execute.ts",
       input: params,
     },
     measurePerf,
