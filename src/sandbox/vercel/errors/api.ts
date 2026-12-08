@@ -4,19 +4,19 @@ import { BaseError } from "@little-nebulae/core";
 
 export const VERCEL_SANDBOX_API_ERROR_ENUM = {
   UNEXPECTED: {
-    CODE: "VERCEL_SANDBOX_UNEXPECTED_ERROR",
+    CODE: "VERCEL_SANDBOX_API_UNEXPECTED_ERROR",
   },
   NOT_FOUND: {
-    CODE: "VERCEL_SANDBOX_NOT_FOUND_ERROR",
+    CODE: "VERCEL_SANDBOX_API_NOT_FOUND_ERROR",
     STATUS: 404,
   },
   INTERNAL_SERVER_ERROR: {
-    CODE: "VERCEL_SANDBOX_INTERNAL_SERVER_ERROR",
+    CODE: "VERCEL_SANDBOX_API_INTERNAL_SERVER_ERROR",
     STATUS: 500,
   },
 } as const satisfies Record<
   string,
-  { CODE: `VERCEL_SANDBOX_${string}_ERROR`; STATUS?: number }
+  { CODE: `VERCEL_SANDBOX_API_${string}_ERROR`; STATUS?: number }
 >;
 
 type VercelSandboxApiErrorEnum = typeof VERCEL_SANDBOX_API_ERROR_ENUM;
