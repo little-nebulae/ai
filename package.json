@@ -31,6 +31,8 @@
     "@little-nebulae/core": "0.1.0",
     "@oxc-node/cli": "1.0.3",
     "@types/node": "26.6.11",
+    "@vercel/sandbox": "5.2.0",
+    "ai": "7.1.1",
     "arktype": "3.0.4",
     "oxfmt": "0.81.0",
     "oxlint": "1.96.0",
@@ -44,9 +46,16 @@
   },
   "peerDependencies": {
     "@little-nebulae/core": "0",
+    "@vercel/sandbox": "^5.0.0",
+    "ai": "^7.0.0",
     "arktype": "^3.0.0",
     "type-fest": "^6.0.0",
     "uuid": "^14.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@vercel/sandbox": {
+      "optional": true
+    }
   },
   "devEngines": {
     "packageManager": {
