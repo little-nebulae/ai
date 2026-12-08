@@ -2,13 +2,14 @@ import { tool } from "ai";
 import { type } from "arktype";
 
 import { CommandIdSchema } from "@/ai/tools/command/id";
+import { SANDBOX_DEFAULT_WORKING_DIRECTORY_PATH } from "@/sandbox/constants";
 
 export const EXECUTE_COMMAND_MAX_TIMEOUT_MS = 120_000;
 export const EXECUTE_COMMAND_DEFAULT_TIMEOUT_MS = 30_000;
 
 export const ExecuteCommandInputSchema = type({
   command: "string.nonblank",
-  "cwd?": "string.nonblank",
+  cwd: type("string.nonblank").default(SANDBOX_DEFAULT_WORKING_DIRECTORY_PATH),
   "timeoutMs?": type("number.integer")
     .moreThan(0)
     .atMost(EXECUTE_COMMAND_MAX_TIMEOUT_MS),
