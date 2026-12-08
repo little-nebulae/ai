@@ -20,5 +20,6 @@ export const executeCommandTool = tool({
     stderr: { isTruncated: "boolean", content: "string" },
     cwd: "string.nonblank",
     durationMs: "number.integer >= 0",
+    startedAt: "string.date.iso",
   }),
 });
