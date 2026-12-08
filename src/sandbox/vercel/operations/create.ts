@@ -17,7 +17,7 @@ export async function vercelCreateSandbox(
   return produceAsyncResult({
     tryFn: () => Sandbox.create(params),
     catchFn: (error) => {
-      const operation = "get a sandbox on Vercel";
+      const operation = "create a sandbox on Vercel";
       if (error instanceof APIError) {
         const responseStatus = error.response.status;
         if (responseStatus === VERCEL_SANDBOX_API_ERROR_ENUM.CONFLICT.STATUS) {
