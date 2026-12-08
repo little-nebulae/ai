@@ -3,7 +3,9 @@ import {
   produceAsyncResult,
   UnexpectedError,
 } from "@little-nebulae/core";
-import { Sandbox } from "@vercel/sandbox";
+import { APIError, Sandbox } from "@vercel/sandbox";
+
+import { VercelSandboxNotFoundError } from "@/sandbox/vercel/errors/not-found";
 
 export async function vercelGetSandbox(
   params: Parameters<typeof Sandbox.get>[0],
@@ -11,13 +13,19 @@ export async function vercelGetSandbox(
 ) {
   return produceAsyncResult({
     tryFn: () => Sandbox.get(params),
-    catchFn: (error) =>
-      new UnexpectedError({
-        message: composeErrorMessage({
-          operation: "get a sandbox on Vercel",
-        }),
+    catchFn: (error) => {
+      const operation = "get a sandbox on Vercel";
+      if (error instanceof APIError) {
+        const responseStatus = error.response.status;
+        if (responseStatus === 404) {
+          return new VercelSandboxNotFoundError({ cause: error });
+        }
+      }
+      return new UnexpectedError({
+        message: composeErrorMessage({ operation }),
         cause: error,
-      }),
+      });
+    },
     details: {
       source: "src/sandbox/vercel/operations/get.ts",
       input: params,
