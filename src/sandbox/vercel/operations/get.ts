@@ -5,7 +5,7 @@ import {
 } from "@little-nebulae/core";
 import { APIError, Sandbox } from "@vercel/sandbox";
 
-import { VercelSandboxNotFoundError } from "@/sandbox/vercel/errors/not-found";
+import { VercelSandboxApiError } from "@/sandbox/vercel/errors/api";
 
 export async function vercelGetSandbox(
   params: Parameters<typeof Sandbox.get>[0],
@@ -18,7 +18,16 @@ export async function vercelGetSandbox(
       if (error instanceof APIError) {
         const responseStatus = error.response.status;
         if (responseStatus === 404) {
-          return new VercelSandboxNotFoundError({ cause: error });
+          return new VercelSandboxApiError({
+            shortCode: "NOT_FOUND",
+            cause: error,
+          });
+        }
+        if (responseStatus === 500) {
+          return new VercelSandboxApiError({
+            shortCode: "INTERNAL_SERVER_ERROR",
+            cause: error,
+          });
         }
       }
       return new UnexpectedError({
