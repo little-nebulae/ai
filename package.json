@@ -27,6 +27,7 @@
     "try": "oxnode ./src/try.ts"
   },
   "devDependencies": {
+    "@ai-sdk/groq": "4.0.91",
     "@arethetypeswrong/core": "0.18.5",
     "@little-nebulae/core": "0.1.0",
     "@oxc-node/cli": "1.0.3",
@@ -45,6 +46,7 @@
     "vitest": "5.1.2"
   },
   "peerDependencies": {
+    "@ai-sdk/groq": "^4.0.0",
     "@little-nebulae/core": "0",
     "@vercel/sandbox": "^5.0.0",
     "ai": "^7.0.0",
@@ -53,6 +55,9 @@
     "uuid": "^14.0.0"
   },
   "peerDependenciesMeta": {
+    "@ai-sdk/groq": {
+      "optional": true
+    },
     "@vercel/sandbox": {
       "optional": true
     }
