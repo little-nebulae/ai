@@ -20,6 +20,12 @@ export async function vercelCreateSandbox(
       const operation = "get a sandbox on Vercel";
       if (error instanceof APIError) {
         const responseStatus = error.response.status;
+        if (responseStatus === VERCEL_SANDBOX_API_ERROR_ENUM.CONFLICT.STATUS) {
+          return new VercelSandboxApiError({
+            shortCode: "CONFLICT",
+            cause: error,
+          });
+        }
         if (
           responseStatus ===
           VERCEL_SANDBOX_API_ERROR_ENUM.INTERNAL_SERVER_ERROR.STATUS
