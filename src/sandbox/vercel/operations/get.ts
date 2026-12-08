@@ -35,6 +35,10 @@ export async function vercelGetSandbox(
             cause: error,
           });
         }
+        return new VercelSandboxApiError({
+          shortCode: "UNEXPECTED",
+          cause: error,
+        });
       }
       return new UnexpectedError({
         message: composeErrorMessage({ operation }),
