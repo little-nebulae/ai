@@ -28,15 +28,25 @@
   },
   "devDependencies": {
     "@arethetypeswrong/core": "0.18.5",
+    "@little-nebulae/core": "0.1.0",
     "@oxc-node/cli": "1.0.3",
     "@types/node": "26.6.11",
+    "arktype": "3.0.4",
     "oxfmt": "0.81.0",
     "oxlint": "1.96.0",
     "oxlint-tsgolint": "7.0.2009",
     "publint": "0.3.25",
     "tsdown": "0.23.8",
+    "type-fest": "6.0.3",
     "typescript": "7.1.0-beta",
+    "uuid": "14.0.3",
     "vitest": "5.1.2"
+  },
+  "peerDependencies": {
+    "@little-nebulae/core": "0",
+    "arktype": "^3.0.0",
+    "type-fest": "^6.0.0",
+    "uuid": "^14.0.0"
   },
   "devEngines": {
     "packageManager": {
