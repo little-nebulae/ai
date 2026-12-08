@@ -1,16 +1,10 @@
-import type { UUID } from "@little-nebulae/core";
-import type { Tagged } from "type-fest";
-
-import { UUIDV7Schema } from "@little-nebulae/core";
 import { tool } from "ai";
 import { type } from "arktype";
 
+import { CommandIdSchema } from "@/ai/tools/command/id";
+
 export const EXECUTE_COMMAND_MAX_TIMEOUT_MS = 120_000;
 export const EXECUTE_COMMAND_DEFAULT_TIMEOUT_MS = 30_000;
-
-export type CommandIdTagName = "CommandId";
-export type CommandId = Tagged<UUID<"7">, CommandIdTagName>;
-export const CommandIdSchema = UUIDV7Schema.as<CommandId>();
 
 export const ExecuteCommandInputSchema = type({
   command: "string.nonblank",
